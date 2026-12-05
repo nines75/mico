@@ -26,7 +26,7 @@ describe(TitleFilter.name, () => {
     return titleFilter;
   };
 
-  it("動画タイトルに対してルールが適用されている", () => {
+  it("ルールが動画タイトルに対して適用されている", () => {
     assertor.assert(["sm1"], runFilter({ filter: "title" }));
   });
 });

@@ -26,7 +26,7 @@ describe(IdFilter.name, () => {
     return idFilter;
   };
 
-  it("動画IDに対してルールが適用されている", () => {
+  it("ルールが動画IDに対して適用されている", () => {
     assertor.assert(["sm1"], runFilter({ filter: "sm1" }));
   });
 });

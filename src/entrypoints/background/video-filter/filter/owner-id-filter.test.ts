@@ -26,7 +26,7 @@ describe(OwnerIdFilter.name, () => {
     return ownerIdFilter;
   };
 
-  it("オーナーIDに対してルールが適用されている", () => {
+  it("ルールが投稿者のIDに対して適用されている", () => {
     assertor.assert(["sm1"], runFilter({ filter: "owner-id" }));
   });
 });

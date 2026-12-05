@@ -26,7 +26,7 @@ describe(OwnerNameFilter.name, () => {
     return ownerNameFilter;
   };
 
-  it("投稿者の名前に対してルールが適用されている", () => {
+  it("ルールが投稿者の名前に対して適用されている", () => {
     assertor.assert(["sm1"], runFilter({ filter: "owner-name" }));
   });
 });
