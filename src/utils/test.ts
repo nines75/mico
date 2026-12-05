@@ -42,27 +42,30 @@ export function mockThread(
   };
 }
 
-export function mockData(videos: Partial<Video>[]): ApplyParams<Video>["data"] {
+export function mockData(
+  videos: PartialDeep<Video>[],
+): ApplyParams<Video>["data"] {
+  const defaultVideo: Video = {
+    id: "sm1",
+    title: "title",
+    latestCommentSummary: "foo",
+    isPaymentRequired: false,
+    isMuted: false,
+    count: {
+      view: 0,
+      comment: 0,
+      mylist: 0,
+      like: 0,
+    },
+    owner: {
+      id: "owner-id",
+      name: "owner-name",
+    },
+    contentType: "long",
+  };
+
   return {
-    items: videos.map((video) => ({
-      id: "sm1",
-      title: "title",
-      latestCommentSummary: "foo",
-      isPaymentRequired: false,
-      isMuted: false,
-      count: {
-        view: 0,
-        comment: 0,
-        mylist: 0,
-        like: 0,
-      },
-      owner: {
-        id: "owner-id",
-        name: "owner-name",
-      },
-      contentType: "long",
-      ...video,
-    })),
+    items: videos.map((video) => merge(defaultVideo, video)),
   };
 }
 
