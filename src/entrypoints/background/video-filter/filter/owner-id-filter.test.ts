@@ -5,7 +5,14 @@ import type { ApplyParams } from "../filter";
 import type { Video } from "@/types/api/video.types";
 import { OwnerIdFilter } from "./owner-id-filter";
 
-const baseData = mockData([{}]);
+const baseData = mockData([
+  {
+    id: "sm1",
+    owner: {
+      id: "owner-id",
+    },
+  },
+]);
 
 describe(OwnerIdFilter.name, () => {
   let data: ApplyParams<Video>["data"];

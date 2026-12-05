@@ -5,7 +5,12 @@ import type { ApplyParams } from "../filter";
 import type { Video } from "@/types/api/video.types";
 import { TitleFilter } from "./title-filter";
 
-const baseData = mockData([{}]);
+const baseData = mockData([
+  {
+    id: "sm1",
+    title: "title",
+  },
+]);
 
 describe(TitleFilter.name, () => {
   let data: ApplyParams<Video>["data"];
