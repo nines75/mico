@@ -1,8 +1,6 @@
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { mockData, VideoAssertor } from "@/utils/test";
-import type { ApplyParams } from "../filter";
-import type { Video } from "@/types/api/video.types";
 import { OwnerNameFilter } from "./owner-name-filter";
 
 const baseData = mockData([
@@ -15,20 +13,17 @@ const baseData = mockData([
 ]);
 
 describe(OwnerNameFilter.name, () => {
-  let data: ApplyParams<Video>["data"];
-  let assertor: VideoAssertor;
-
-  beforeEach(() => {
-    data = structuredClone(baseData);
-    assertor = new VideoAssertor(data, baseData);
-  });
+  const assertor = new VideoAssertor(baseData);
 
   const runFilter = (options: { filter: string }) => {
     const ownerNameFilter = new OwnerNameFilter({
       ...defaultSettings,
       manualFilter: `@video-owner-name\n${options.filter}`,
     });
-    ownerNameFilter.apply({ data, pickVideo: (item) => item });
+    ownerNameFilter.apply({
+      data: assertor.getData(),
+      pickVideo: (item) => item,
+    });
 
     return ownerNameFilter;
   };

@@ -3,8 +3,6 @@ import { createSettingsName, mockData, VideoAssertor } from "@/utils/test";
 import { beforeEach, describe, expect, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { filterVideo } from "./filter-video";
-import type { ApplyParams } from "./filter";
-import type { Video } from "@/types/api/video.types";
 
 const baseData = mockData([
   {
@@ -16,20 +14,14 @@ const baseData = mockData([
 ]);
 
 describe(filterVideo.name, () => {
-  let data: ApplyParams<Video>["data"];
-  let assertor: VideoAssertor;
-
-  beforeEach(() => {
-    data = structuredClone(baseData);
-    assertor = new VideoAssertor(data, baseData);
-  });
+  const assertor = new VideoAssertor(baseData);
 
   const runFilter = (
     settings?: Partial<Settings>,
     type?: Parameters<typeof filterVideo>[3],
   ) => {
     return filterVideo(
-      data,
+      assertor.getData(),
       (item) => item,
       {
         ...defaultSettings,
@@ -65,7 +57,8 @@ sm1
 
   describe(createSettingsName("hideCommentPreview"), () => {
     beforeEach(() => {
-      for (const item of data.items) item.latestCommentSummary = "foo";
+      for (const item of assertor.getData().items)
+        item.latestCommentSummary = "foo";
     });
 
     it("falseの場合、コメントプレビューが表示される", () => {
@@ -73,7 +66,9 @@ sm1
 
       assertor.assert([]);
       expect(
-        data.items.every((item) => item.latestCommentSummary === "foo"),
+        assertor
+          .getData()
+          .items.every((item) => item.latestCommentSummary === "foo"),
       ).toBe(true);
     });
 
@@ -81,14 +76,17 @@ sm1
       runFilter({ hideCommentPreview: true, manualFilter: "" });
 
       assertor.assert([]);
-      expect(data.items.every((item) => item.latestCommentSummary === "")).toBe(
-        true,
-      );
+      expect(
+        assertor
+          .getData()
+          .items.every((item) => item.latestCommentSummary === ""),
+      ).toBe(true);
     });
   });
 
   describe("type=recommend", () => {
     it("一部のショート動画がフィルターにマッチした場合、isMuted=trueになる", () => {
+      const data = assertor.getData();
       for (const item of data.items) item.contentType = "short";
 
       runFilter({}, "recommend");
@@ -99,7 +97,7 @@ sm1
     });
 
     it("全てのショート動画がフィルターにマッチした場合、フィルタリングされる", () => {
-      for (const item of data.items) item.contentType = "short";
+      for (const item of assertor.getData().items) item.contentType = "short";
 
       runFilter(
         {
@@ -116,6 +114,7 @@ sm2
     });
 
     it("レコメンドAPI用のフィルタリングが行われる", () => {
+      const data = assertor.getData();
       if (data.items[0] !== undefined) {
         data.items[0].contentType = "short";
       }
@@ -135,6 +134,7 @@ sm2
 
   describe("type=seriesNext", () => {
     it("レコメンドAPI用のフィルタリングが行われる", () => {
+      const data = assertor.getData();
       if (data.items[0] !== undefined) {
         data.items[0].contentType = "short";
       }

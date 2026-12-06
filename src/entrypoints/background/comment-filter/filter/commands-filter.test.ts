@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { CommandsFilter } from "./commands-filter";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssertor, mockThread } from "@/utils/test";
@@ -21,13 +21,7 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(CommandsFilter.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (options: {
     filter: string;
@@ -39,18 +33,20 @@ describe(CommandsFilter.name, () => {
       ...options.settings,
       manualFilter: `@comment-commands\n${options.filter}`,
     });
-    commandsFilter.apply(threads, options.strictOnly ?? false);
+    commandsFilter.apply(assertor.getThreads(), options.strictOnly ?? false);
 
     return commandsFilter;
   };
 
   // eslint-disable-next-line unicorn/no-unnecessary-parameters
   const hasCommand = (target: string) =>
-    threads.some((thread) =>
-      thread.comments.some(({ commands }) =>
-        commands.some((command) => command.toLowerCase() === target),
-      ),
-    );
+    assertor
+      .getThreads()
+      .some((thread) =>
+        thread.comments.some(({ commands }) =>
+          commands.some((command) => command.toLowerCase() === target),
+        ),
+      );
 
   // -------------------------------------------------------------------------------------------
 

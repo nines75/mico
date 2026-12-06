@@ -1,6 +1,6 @@
 import type { Thread } from "@/types/api/comment-api.types";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssistFilter } from "./comment-assist-filter";
 
@@ -32,13 +32,7 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(CommentAssistFilter.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (enableCommentAssistFilter: boolean) => {
     const commentAssistFilter = new CommentAssistFilter({
@@ -46,7 +40,7 @@ describe(CommentAssistFilter.name, () => {
       enableCommentAssistFilter,
     });
 
-    commentAssistFilter.apply(threads);
+    commentAssistFilter.apply(assertor.getThreads());
 
     return commentAssistFilter;
   };

@@ -1,8 +1,6 @@
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { createSettingsName, mockData, VideoAssertor } from "@/utils/test";
-import type { ApplyParams } from "../filter";
-import type { Video } from "@/types/api/video.types";
 import { ViewCountFilter } from "./view-count-filter";
 
 const baseData = mockData([
@@ -27,13 +25,7 @@ const baseData = mockData([
 ]);
 
 describe(ViewCountFilter.name, () => {
-  let data: ApplyParams<Video>["data"];
-  let assertor: VideoAssertor;
-
-  beforeEach(() => {
-    data = structuredClone(baseData);
-    assertor = new VideoAssertor(data, baseData);
-  });
+  const assertor = new VideoAssertor(baseData);
 
   const runFilter = (
     isEnabled: boolean,
@@ -48,7 +40,10 @@ describe(ViewCountFilter.name, () => {
       },
       isEnabled,
     );
-    viewCountFilter.apply({ data, pickVideo: (item) => item });
+    viewCountFilter.apply({
+      data: assertor.getData(),
+      pickVideo: (item) => item,
+    });
 
     return viewCountFilter;
   };

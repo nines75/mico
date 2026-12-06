@@ -1,7 +1,7 @@
 import type { Thread } from "@/types/api/comment-api.types";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
-import { describe, beforeEach, it } from "vitest";
+import { describe, it } from "vitest";
 import { EasyCommentFilter } from "./easy-comment-filter";
 
 const baseThreads = [
@@ -21,13 +21,7 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(EasyCommentFilter.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (enableEasyCommentFilter: boolean) => {
     const easyCommentFilter = new EasyCommentFilter({
@@ -35,7 +29,7 @@ describe(EasyCommentFilter.name, () => {
       enableEasyCommentFilter,
     });
 
-    easyCommentFilter.apply(threads);
+    easyCommentFilter.apply(assertor.getThreads());
 
     return easyCommentFilter;
   };

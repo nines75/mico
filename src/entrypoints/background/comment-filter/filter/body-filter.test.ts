@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssertor, mockThread } from "@/utils/test";
 import type { Thread } from "@/types/api/comment-api.types";
@@ -21,13 +21,7 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(BodyFilter.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (options: {
     filter: string;
@@ -39,7 +33,7 @@ describe(BodyFilter.name, () => {
       ...options.settings,
       manualFilter: `@comment-body\n${options.filter}`,
     });
-    bodyFilter.apply(threads, options.strictOnly ?? false);
+    bodyFilter.apply(assertor.getThreads(), options.strictOnly ?? false);
 
     return bodyFilter;
   };

@@ -1,6 +1,6 @@
 import type { Thread } from "@/types/api/comment-api.types";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { VposFilter } from "./vpos-filter";
 
@@ -26,13 +26,7 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(VposFilter.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (enableVposFilter: boolean) => {
     const vposFilter = new VposFilter(
@@ -40,7 +34,7 @@ describe(VposFilter.name, () => {
       9,
     );
 
-    vposFilter.apply(threads);
+    vposFilter.apply(assertor.getThreads());
 
     return vposFilter;
   };

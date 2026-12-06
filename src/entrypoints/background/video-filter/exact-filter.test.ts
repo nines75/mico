@@ -1,8 +1,7 @@
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { mockData, VideoAssertor } from "@/utils/test";
 import type { Video } from "@/types/api/video.types";
-import type { ApplyParams } from "./filter";
 import { ExactFilter } from "./exact-filter";
 import type { Settings } from "@/types/storage/settings.types";
 
@@ -23,20 +22,14 @@ const baseData = mockData([
 ]);
 
 describe(ExactFilter.name, () => {
-  let data: ApplyParams<Video>["data"];
-  let assertor: VideoAssertor;
-
-  beforeEach(() => {
-    data = structuredClone(baseData);
-    assertor = new VideoAssertor(data, baseData);
-  });
+  const assertor = new VideoAssertor(baseData);
 
   const runFilter = (options: { filter: string }) => {
     const testFilter = new TestFilter({
       ...defaultSettings,
       manualFilter: `@video-id\n${options.filter}`,
     });
-    testFilter.apply({ data, pickVideo: (item) => item });
+    testFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
 
     return testFilter;
   };

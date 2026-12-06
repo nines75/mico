@@ -1,8 +1,6 @@
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { createSettingsName, mockData, VideoAssertor } from "@/utils/test";
-import type { ApplyParams } from "../filter";
-import type { Video } from "@/types/api/video.types";
 import { PaidFilter } from "./paid-filter";
 
 const baseData = mockData([
@@ -17,20 +15,14 @@ const baseData = mockData([
 ]);
 
 describe(PaidFilter.name, () => {
-  let data: ApplyParams<Video>["data"];
-  let assertor: VideoAssertor;
-
-  beforeEach(() => {
-    data = structuredClone(baseData);
-    assertor = new VideoAssertor(data, baseData);
-  });
+  const assertor = new VideoAssertor(baseData);
 
   const runFilter = (enablePaidFilter: boolean) => {
     const paidFilter = new PaidFilter({
       ...defaultSettings,
       enablePaidFilter,
     });
-    paidFilter.apply({ data, pickVideo: (item) => item });
+    paidFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
 
     return paidFilter;
   };

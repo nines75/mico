@@ -6,7 +6,7 @@ import type { Thread } from "@/types/api/comment-api.types";
 import type { NvComment } from "@/types/api/comment.types";
 import type { Tab } from "@/types/storage/tab.types";
 import type { PartialDeep } from "type-fest";
-import { expect } from "vitest";
+import { beforeEach, expect } from "vitest";
 import { merge } from "./util";
 import type { Settings } from "@/types/storage/settings.types";
 import type { Video } from "@/types/api/video.types";
@@ -81,12 +81,19 @@ export const testTab = {
 } as const satisfies Tab;
 
 export class CommentAssertor {
-  private threads: Thread[];
+  private threads: Thread[] = [];
   private baseThreads: Thread[];
 
-  constructor(threads: Thread[], baseThreads: Thread[]) {
-    this.threads = threads;
+  constructor(baseThreads: Thread[]) {
     this.baseThreads = baseThreads;
+
+    beforeEach(() => {
+      this.threads = structuredClone(baseThreads);
+    });
+  }
+
+  getThreads() {
+    return this.threads;
   }
 
   assert(filteredIds: string[], filter?: CommentFilter) {
@@ -126,15 +133,19 @@ export class CommentAssertor {
 export class VideoAssertor {
   // ApplyParams.pickVideo()はstructuredClone()でクローンできないため個別で設定する
   // 参照を維持するためVideo[]ではなくApplyParams<Video>["data"]を使う
-  private data: ApplyParams<Video>["data"];
+  private data: ApplyParams<Video>["data"] = { items: [] };
   private baseData: ApplyParams<Video>["data"];
 
-  constructor(
-    data: ApplyParams<Video>["data"],
-    baseData: ApplyParams<Video>["data"],
-  ) {
-    this.data = data;
+  constructor(baseData: ApplyParams<Video>["data"]) {
     this.baseData = baseData;
+
+    beforeEach(() => {
+      this.data = structuredClone(baseData);
+    });
+  }
+
+  getData() {
+    return this.data;
   }
 
   assert(filteredIds: string[], filter?: VideoFilter) {

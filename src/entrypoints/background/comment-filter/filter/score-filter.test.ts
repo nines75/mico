@@ -1,6 +1,6 @@
 import type { Thread } from "@/types/api/comment-api.types";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
-import { beforeEach, describe, it } from "vitest";
+import { describe, it } from "vitest";
 import { ScoreFilter } from "./score-filter";
 import { defaultSettings } from "@/utils/config";
 
@@ -22,13 +22,7 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(ScoreFilter.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (enableScoreFilter: boolean, threshold: number) => {
     const scoreFilter = new ScoreFilter({
@@ -37,7 +31,7 @@ describe(ScoreFilter.name, () => {
       scoreFilterThreshold: threshold,
     });
 
-    scoreFilter.apply(threads);
+    scoreFilter.apply(assertor.getThreads());
 
     return scoreFilter;
   };

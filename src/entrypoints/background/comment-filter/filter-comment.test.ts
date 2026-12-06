@@ -24,17 +24,11 @@ const baseThreads = [
 ] satisfies Thread[];
 
 describe(filterComment.name, () => {
-  let threads: Thread[];
-  let assertor: CommentAssertor;
-
-  beforeEach(() => {
-    threads = structuredClone(baseThreads);
-    assertor = new CommentAssertor(threads, baseThreads);
-  });
+  const assertor = new CommentAssertor(baseThreads);
 
   const runFilter = (settings?: Partial<Settings>) => {
     return filterComment(
-      threads,
+      assertor.getThreads(),
       {
         ...defaultSettings,
         manualFilter: `
@@ -116,7 +110,7 @@ foo
 
   describe(createSettingsName("ignoreMyComments"), () => {
     beforeEach(() => {
-      for (const thread of threads) {
+      for (const thread of assertor.getThreads()) {
         for (const comment of thread.comments) comment.isMyPost = true;
       }
     });
