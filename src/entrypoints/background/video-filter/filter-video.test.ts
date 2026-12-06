@@ -95,6 +95,7 @@ sm1
 
       assertor.assert([]); // フィルタリングされていないことを確認
       expect(data.items.find((item) => item.id === "sm1")?.isMuted).toBe(true);
+      expect(data.items.find((item) => item.id === "sm2")?.isMuted).toBe(false);
     });
 
     it("全てのショート動画がフィルターにマッチした場合、フィルタリングされる", () => {
