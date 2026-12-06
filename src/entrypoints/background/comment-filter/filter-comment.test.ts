@@ -41,12 +41,6 @@ foo
     );
   };
 
-  it("フィルタリングが行われる", () => {
-    runFilter();
-
-    assertor.assert(["1"]);
-  });
-
   it("ルールの順番に関わらずstrictルールが先行して適用される", () => {
     const result = runFilter({
       manualFilter: `

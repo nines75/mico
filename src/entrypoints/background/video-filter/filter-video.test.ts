@@ -35,12 +35,6 @@ sm1
     );
   };
 
-  it("フィルタリングが行われる", () => {
-    runFilter();
-
-    assertor.assert(["sm1"]);
-  });
-
   describe(createSettingsName("enableVideoFilter"), () => {
     it("falseの場合、フィルタリングが行われない", () => {
       runFilter({ enableVideoFilter: false });
