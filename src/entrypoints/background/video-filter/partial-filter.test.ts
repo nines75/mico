@@ -16,7 +16,12 @@ class TestFilter extends PartialFilter {
   }
 }
 
-const baseData = mockData([{}]);
+const baseData = mockData([
+  {
+    id: "sm1",
+    title: "title",
+  },
+]);
 
 describe(PartialFilter.name, () => {
   let data: ApplyParams<Video>["data"];

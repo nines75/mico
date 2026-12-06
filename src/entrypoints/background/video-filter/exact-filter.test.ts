@@ -16,7 +16,11 @@ class TestFilter extends ExactFilter {
   }
 }
 
-const baseData = mockData([{}]);
+const baseData = mockData([
+  {
+    id: "sm1",
+  },
+]);
 
 describe(ExactFilter.name, () => {
   let data: ApplyParams<Video>["data"];
