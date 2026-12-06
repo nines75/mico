@@ -15,10 +15,10 @@ const baseData = mockData([
 describe(OwnerNameFilter.name, () => {
   const assertor = new VideoAssertor(baseData);
 
-  const runFilter = (options: { filter: string }) => {
+  const runFilter = (filter: string) => {
     const ownerNameFilter = new OwnerNameFilter({
       ...defaultSettings,
-      manualFilter: `@video-owner-name\n${options.filter}`,
+      manualFilter: `@video-owner-name\n${filter}`,
     });
     ownerNameFilter.apply({
       data: assertor.getData(),
@@ -28,7 +28,9 @@ describe(OwnerNameFilter.name, () => {
     return ownerNameFilter;
   };
 
+  // -------------------------------------------------------------------------------------------
+
   it("ルールが投稿者の名前に対して適用されている", () => {
-    assertor.assert(["sm1"], runFilter({ filter: "owner-name" }));
+    assertor.assert(["sm1"], runFilter("owner-name"));
   });
 });

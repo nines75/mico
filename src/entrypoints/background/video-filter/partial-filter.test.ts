@@ -25,10 +25,10 @@ const baseData = mockData([
 describe(PartialFilter.name, () => {
   const assertor = new VideoAssertor(baseData);
 
-  const runFilter = (options: { filter: string }) => {
+  const runFilter = (filter: string) => {
     const testFilter = new TestFilter({
       ...defaultSettings,
-      manualFilter: `@video-title\n${options.filter}`,
+      manualFilter: `@video-title\n${filter}`,
     });
     testFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
 
@@ -60,7 +60,7 @@ describe(PartialFilter.name, () => {
         filteredIds: [],
       },
     ])("$name", ({ filter, filteredIds }) => {
-      assertor.assert(filteredIds, runFilter({ filter }));
+      assertor.assert(filteredIds, runFilter(filter));
     });
   });
 
@@ -77,7 +77,7 @@ describe(PartialFilter.name, () => {
         filteredIds: [],
       },
     ])("$name", ({ filter, filteredIds }) => {
-      assertor.assert(filteredIds, runFilter({ filter }));
+      assertor.assert(filteredIds, runFilter(filter));
     });
   });
 });

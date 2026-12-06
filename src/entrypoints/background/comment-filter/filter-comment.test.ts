@@ -26,7 +26,7 @@ const baseThreads = [
 describe(filterComment.name, () => {
   const assertor = new CommentAssertor(baseThreads);
 
-  const runFilter = (settings?: Partial<Settings>) => {
+  const runFilter = (settings: Partial<Settings>) => {
     return filterComment(
       assertor.getThreads(),
       {
@@ -41,52 +41,7 @@ foo
     );
   };
 
-  it("ルールの順番に関わらずstrictルールが先行して適用される", () => {
-    const result = runFilter({
-      manualFilter: `
-@comment-body
-
-foo
-
-@s
-foo
-`,
-    });
-
-    assertor.assert(["1"], result?.filters.userIdFilter);
-    expect(result?.strictData).toEqual([
-      { ruleId: expectString, userId: "user-id", context: "comment-body: foo" },
-    ]);
-  });
-
-  it("同じコメントが複数のstrictルールにマッチする場合、重複は削除される", () => {
-    const result = runFilter({
-      manualFilter: `
-@comment-commands
-
-@s
-big
-
-@end
-
-#============================================================
-
-@comment-body
-
-@s
-foo
-`,
-    });
-
-    assertor.assert(["1"], result?.filters.userIdFilter);
-    expect(result?.strictData).toEqual([
-      {
-        ruleId: expectString,
-        userId: "user-id",
-        context: "comment-commands: big",
-      },
-    ]);
-  });
+  // -------------------------------------------------------------------------------------------
 
   describe(createSettingsName("enableCommentFilter"), () => {
     it("falseの場合、フィルタリングが行われない", () => {
@@ -134,5 +89,52 @@ foo
 
       assertor.assert([]);
     });
+  });
+
+  it("ルールの順番に関わらずstrictルールが先行して適用される", () => {
+    const result = runFilter({
+      manualFilter: `
+@comment-body
+
+foo
+
+@s
+foo
+`,
+    });
+
+    assertor.assert(["1"], result?.filters.userIdFilter);
+    expect(result?.strictData).toEqual([
+      { ruleId: expectString, userId: "user-id", context: "comment-body: foo" },
+    ]);
+  });
+
+  it("同じコメントが複数のstrictルールにマッチする場合、重複は削除される", () => {
+    const result = runFilter({
+      manualFilter: `
+@comment-commands
+
+@s
+big
+
+@end
+
+#============================================================
+
+@comment-body
+
+@s
+foo
+`,
+    });
+
+    assertor.assert(["1"], result?.filters.userIdFilter);
+    expect(result?.strictData).toEqual([
+      {
+        ruleId: expectString,
+        userId: "user-id",
+        context: "comment-commands: big",
+      },
+    ]);
   });
 });

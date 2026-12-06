@@ -17,7 +17,7 @@ describe(filterVideo.name, () => {
   const assertor = new VideoAssertor(baseData);
 
   const runFilter = (
-    settings?: Partial<Settings>,
+    settings: Partial<Settings>,
     type?: Parameters<typeof filterVideo>[3],
   ) => {
     return filterVideo(
@@ -34,6 +34,8 @@ sm1
       type,
     );
   };
+
+  // -------------------------------------------------------------------------------------------
 
   describe(createSettingsName("enableVideoFilter"), () => {
     it("falseの場合、フィルタリングが行われない", () => {

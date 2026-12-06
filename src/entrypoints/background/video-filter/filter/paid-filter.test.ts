@@ -27,6 +27,8 @@ describe(PaidFilter.name, () => {
     return paidFilter;
   };
 
+  // -------------------------------------------------------------------------------------------
+
   describe(createSettingsName("enablePaidFilter"), () => {
     it("falseの場合、有料動画をフィルタリングしない", () => {
       assertor.assert([], runFilter(false));

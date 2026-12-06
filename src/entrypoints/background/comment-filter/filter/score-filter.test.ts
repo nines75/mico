@@ -24,7 +24,7 @@ const baseThreads = [
 describe(ScoreFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);
 
-  const runFilter = (enableScoreFilter: boolean, threshold: number) => {
+  const runFilter = (threshold: number, enableScoreFilter = true) => {
     const scoreFilter = new ScoreFilter({
       ...defaultSettings,
       enableScoreFilter,
@@ -40,25 +40,25 @@ describe(ScoreFilter.name, () => {
 
   describe(createSettingsName("enableScoreFilter"), () => {
     it("falseの場合、スコアによるフィルタリングを行わない", () => {
-      assertor.assert([], runFilter(false, 0));
+      assertor.assert([], runFilter(0, false));
     });
 
     it("trueの場合、スコアによるフィルタリングを行う", () => {
-      assertor.assert(["1", "2", "3"], runFilter(true, 0));
+      assertor.assert(["1", "2", "3"], runFilter(0));
     });
   });
 
   describe(createSettingsName("scoreFilterThreshold"), () => {
     it.each([
-      { threshold: 0, ids: ["1", "2", "3"] },
-      { threshold: -999, ids: ["2", "3"] },
-      { threshold: -1000, ids: ["2", "3"] },
-      { threshold: -1001, ids: ["3"] },
-      { threshold: -10_000, ids: [] },
+      { threshold: 0, filteredIds: ["1", "2", "3"] },
+      { threshold: -999, filteredIds: ["2", "3"] },
+      { threshold: -1000, filteredIds: ["2", "3"] },
+      { threshold: -1001, filteredIds: ["3"] },
+      { threshold: -10_000, filteredIds: [] },
     ])(
-      "閾値が $threshold のとき、スコアがそれ以下のコメントをフィルタリングする",
-      ({ threshold, ids }) => {
-        assertor.assert(ids, runFilter(true, threshold));
+      "閾値が $threshold の場合、スコアが $threshold 以下のコメントをフィルタリングする",
+      ({ threshold, filteredIds }) => {
+        assertor.assert(filteredIds, runFilter(threshold));
       },
     );
   });

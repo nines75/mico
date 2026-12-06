@@ -30,6 +30,8 @@ describe(ShortsFilter.name, () => {
     return shortsFilter;
   };
 
+  // -------------------------------------------------------------------------------------------
+
   it.each([
     [false, false, []],
     [false, true, []],
@@ -37,8 +39,8 @@ describe(ShortsFilter.name, () => {
     [true, true, ["sm2"]],
   ])(
     "isEnabled=%s, enableShortsFilter=%s の場合、[%s]がフィルタリングされる",
-    (isEnabled, enableShortsFilter, expected) => {
-      assertor.assert(expected, runFilter(isEnabled, enableShortsFilter));
+    (isEnabled, enableShortsFilter, filteredIds) => {
+      assertor.assert(filteredIds, runFilter(isEnabled, enableShortsFilter));
     },
   );
 });

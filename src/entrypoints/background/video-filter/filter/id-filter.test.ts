@@ -12,17 +12,19 @@ const baseData = mockData([
 describe(IdFilter.name, () => {
   const assertor = new VideoAssertor(baseData);
 
-  const runFilter = (options: { filter: string }) => {
+  const runFilter = (filter: string) => {
     const idFilter = new IdFilter({
       ...defaultSettings,
-      manualFilter: `@video-id\n${options.filter}`,
+      manualFilter: `@video-id\n${filter}`,
     });
     idFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
 
     return idFilter;
   };
 
+  // -------------------------------------------------------------------------------------------
+
   it("ルールが動画IDに対して適用されている", () => {
-    assertor.assert(["sm1"], runFilter({ filter: "sm1" }));
+    assertor.assert(["sm1"], runFilter("sm1"));
   });
 });

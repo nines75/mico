@@ -13,17 +13,19 @@ const baseData = mockData([
 describe(TitleFilter.name, () => {
   const assertor = new VideoAssertor(baseData);
 
-  const runFilter = (options: { filter: string }) => {
+  const runFilter = (filter: string) => {
     const titleFilter = new TitleFilter({
       ...defaultSettings,
-      manualFilter: `@video-title\n${options.filter}`,
+      manualFilter: `@video-title\n${filter}`,
     });
     titleFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
 
     return titleFilter;
   };
 
+  // -------------------------------------------------------------------------------------------
+
   it("ルールが動画タイトルに対して適用されている", () => {
-    assertor.assert(["sm1"], runFilter({ filter: "title" }));
+    assertor.assert(["sm1"], runFilter("title"));
   });
 });

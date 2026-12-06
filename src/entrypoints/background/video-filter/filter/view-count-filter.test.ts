@@ -48,6 +48,8 @@ describe(ViewCountFilter.name, () => {
     return viewCountFilter;
   };
 
+  // -------------------------------------------------------------------------------------------
+
   it.each([
     [false, false, []],
     [false, true, []],
@@ -55,22 +57,22 @@ describe(ViewCountFilter.name, () => {
     [true, true, ["sm1", "sm2"]],
   ])(
     "isEnabled=%s, enableViewCountFilter=%s の場合、[%s]がフィルタリングされる",
-    (isEnabled, enableViewCountFilter, expected) => {
-      assertor.assert(expected, runFilter(isEnabled, enableViewCountFilter));
+    (isEnabled, enableViewCountFilter, filteredIds) => {
+      assertor.assert(filteredIds, runFilter(isEnabled, enableViewCountFilter));
     },
   );
 
   describe(createSettingsName("viewCountFilterThreshold"), () => {
     it.each([
-      { threshold: 0, ids: ["sm1"] },
-      { threshold: 999, ids: ["sm1"] },
-      { threshold: 1000, ids: ["sm1", "sm2"] },
-      { threshold: 1001, ids: ["sm1", "sm2"] },
-      { threshold: 10_000, ids: ["sm1", "sm2", "sm3"] },
+      { threshold: 0, filteredIds: ["sm1"] },
+      { threshold: 999, filteredIds: ["sm1"] },
+      { threshold: 1000, filteredIds: ["sm1", "sm2"] },
+      { threshold: 1001, filteredIds: ["sm1", "sm2"] },
+      { threshold: 10_000, filteredIds: ["sm1", "sm2", "sm3"] },
     ])(
       "閾値が $threshold の場合、再生回数が $threshold 以下の動画をフィルタリングする",
-      ({ threshold, ids }) => {
-        assertor.assert(ids, runFilter(true, true, threshold));
+      ({ threshold, filteredIds }) => {
+        assertor.assert(filteredIds, runFilter(true, true, threshold));
       },
     );
   });

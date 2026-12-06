@@ -24,10 +24,10 @@ const baseData = mockData([
 describe(ExactFilter.name, () => {
   const assertor = new VideoAssertor(baseData);
 
-  const runFilter = (options: { filter: string }) => {
+  const runFilter = (filter: string) => {
     const testFilter = new TestFilter({
       ...defaultSettings,
-      manualFilter: `@video-id\n${options.filter}`,
+      manualFilter: `@video-id\n${filter}`,
     });
     testFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
 
@@ -59,7 +59,7 @@ describe(ExactFilter.name, () => {
         filteredIds: [],
       },
     ])("$name", ({ filter, filteredIds }) => {
-      assertor.assert(filteredIds, runFilter({ filter }));
+      assertor.assert(filteredIds, runFilter(filter));
     });
   });
 
@@ -76,7 +76,7 @@ describe(ExactFilter.name, () => {
         filteredIds: [],
       },
     ])("$name", ({ filter, filteredIds }) => {
-      assertor.assert(filteredIds, runFilter({ filter }));
+      assertor.assert(filteredIds, runFilter(filter));
     });
   });
 });
