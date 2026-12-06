@@ -10,7 +10,7 @@ const baseData = mockData([
     id: "sm1",
     owner: {
       name: "owner-name",
-    }
+    },
   },
 ]);
 
