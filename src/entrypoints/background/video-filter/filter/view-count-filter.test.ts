@@ -40,10 +40,7 @@ describe(ViewCountFilter.name, () => {
       },
       isEnabled,
     );
-    viewCountFilter.apply({
-      data: assertor.getData(),
-      pickVideo: (item) => item,
-    });
+    viewCountFilter.apply(assertor.createApplyParams());
 
     return viewCountFilter;
   };

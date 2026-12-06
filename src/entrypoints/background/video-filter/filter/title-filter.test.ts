@@ -18,7 +18,7 @@ describe(TitleFilter.name, () => {
       ...defaultSettings,
       manualFilter: `@video-title\n${filter}`,
     });
-    titleFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
+    titleFilter.apply(assertor.createApplyParams());
 
     return titleFilter;
   };

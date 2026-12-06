@@ -22,7 +22,7 @@ describe(PaidFilter.name, () => {
       ...defaultSettings,
       enablePaidFilter,
     });
-    paidFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
+    paidFilter.apply(assertor.createApplyParams());
 
     return paidFilter;
   };

@@ -30,7 +30,7 @@ describe(PartialFilter.name, () => {
       ...defaultSettings,
       manualFilter: `@video-title\n${filter}`,
     });
-    testFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
+    testFilter.apply(assertor.createApplyParams());
 
     return testFilter;
   };

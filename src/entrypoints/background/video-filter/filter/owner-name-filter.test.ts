@@ -20,10 +20,7 @@ describe(OwnerNameFilter.name, () => {
       ...defaultSettings,
       manualFilter: `@video-owner-name\n${filter}`,
     });
-    ownerNameFilter.apply({
-      data: assertor.getData(),
-      pickVideo: (item) => item,
-    });
+    ownerNameFilter.apply(assertor.createApplyParams());
 
     return ownerNameFilter;
   };

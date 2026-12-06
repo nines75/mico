@@ -20,10 +20,7 @@ describe(OwnerIdFilter.name, () => {
       ...defaultSettings,
       manualFilter: `@video-owner-id\n${filter}`,
     });
-    ownerIdFilter.apply({
-      data: assertor.getData(),
-      pickVideo: (item) => item,
-    });
+    ownerIdFilter.apply(assertor.createApplyParams());
 
     return ownerIdFilter;
   };

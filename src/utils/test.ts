@@ -148,6 +148,10 @@ export class VideoAssertor {
     return this.data;
   }
 
+  createApplyParams() {
+    return { data: this.data, pickVideo: (item: Video) => item };
+  }
+
   assert(filteredIds: string[], filter?: VideoFilter) {
     // -------------------------------------------------------------------------------------------
     // フィルタリング結果の検証

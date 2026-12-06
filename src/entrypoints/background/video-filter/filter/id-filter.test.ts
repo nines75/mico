@@ -17,7 +17,7 @@ describe(IdFilter.name, () => {
       ...defaultSettings,
       manualFilter: `@video-id\n${filter}`,
     });
-    idFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
+    idFilter.apply(assertor.createApplyParams());
 
     return idFilter;
   };

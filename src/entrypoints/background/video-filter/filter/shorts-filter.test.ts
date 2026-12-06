@@ -25,7 +25,7 @@ describe(ShortsFilter.name, () => {
       },
       isEnabled,
     );
-    shortsFilter.apply({ data: assertor.getData(), pickVideo: (item) => item });
+    shortsFilter.apply(assertor.createApplyParams());
 
     return shortsFilter;
   };
