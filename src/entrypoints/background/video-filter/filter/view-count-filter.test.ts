@@ -53,7 +53,7 @@ describe(ViewCountFilter.name, () => {
     [true, false, []],
     [true, true, ["sm1", "sm2"]],
   ])(
-    "isEnabled=%s, enableViewCountFilter=%s の場合、[%s]がフィルタリングされる",
+    `isEnabled=%s, ${createSettingsName("enableViewCountFilter")}=%s の場合、[%s]がフィルタリングされる`,
     (isEnabled, enableViewCountFilter, filteredIds) => {
       assertor.assert(filteredIds, runFilter(isEnabled, enableViewCountFilter));
     },

@@ -1,6 +1,6 @@
 import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
-import { mockData, VideoAssertor } from "@/utils/test";
+import { createSettingsName, mockData, VideoAssertor } from "@/utils/test";
 import { ShortsFilter } from "./shorts-filter";
 
 const baseData = mockData([
@@ -38,7 +38,7 @@ describe(ShortsFilter.name, () => {
     [true, false, []],
     [true, true, ["sm2"]],
   ])(
-    "isEnabled=%s, enableShortsFilter=%s の場合、[%s]がフィルタリングされる",
+    `isEnabled=%s, ${createSettingsName("enableShortsFilter")}=%s の場合、[%s]がフィルタリングされる`,
     (isEnabled, enableShortsFilter, filteredIds) => {
       assertor.assert(filteredIds, runFilter(isEnabled, enableShortsFilter));
     },
