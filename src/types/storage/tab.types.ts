@@ -1,5 +1,6 @@
 export interface Tab {
   watchLazyDone: boolean;
+  isChannelVideo: boolean;
 
   playbackTime?: number;
   duration: number;

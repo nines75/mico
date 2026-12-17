@@ -71,6 +71,7 @@ export function mockData(
 
 export const testTab = {
   watchLazyDone: false,
+  isChannelVideo: false,
   duration: 1,
   videoId: "1",
   seriesId: "1",

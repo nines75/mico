@@ -71,6 +71,7 @@ function watchApiFilter(watchApi: WatchApi): Tab {
     videoId: video.id,
     title: video.title,
     duration: video.duration,
+    isChannelVideo: video.isChannelVideo,
     ownerId: owner?.id,
     ownerName: owner?.name,
     tags,

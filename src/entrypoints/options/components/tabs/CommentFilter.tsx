@@ -35,6 +35,7 @@ const config = [
         type: "checkbox",
         id: "enableCommentAssistFilter",
         label: "コメントアシストによって投稿されたコメントを非表示にする",
+        details: "チャンネル動画のコメントは対象外です。",
         url: "https://github.com/nines75/mico/wiki/コメントフィルター#コメントアシスト",
       },
       {

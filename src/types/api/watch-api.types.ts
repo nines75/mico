@@ -20,6 +20,7 @@ export const watchApiSchema = z.looseObject({
             id: z.string(),
             title: z.string(),
             duration: z.number().int(),
+            isChannelVideo: z.boolean(),
           }),
           metadata: z.looseObject({
             jsonLd: z.looseObject({

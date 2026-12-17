@@ -54,7 +54,10 @@ export function filterComment(
   // フィルター初期化
   const userIdFilter = new UserIdFilter(settings);
   const easyCommentFilter = new EasyCommentFilter(settings);
-  const commentAssistFilter = new CommentAssistFilter(settings);
+  const commentAssistFilter = new CommentAssistFilter(
+    settings,
+    tab.isChannelVideo,
+  );
   const scoreFilter = new ScoreFilter(settings);
   const vposFilter = new VposFilter(settings, tab.duration);
   const commandsFilter = new CommandsFilter(settings);

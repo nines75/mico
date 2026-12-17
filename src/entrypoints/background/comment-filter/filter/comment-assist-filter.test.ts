@@ -34,11 +34,17 @@ const baseThreads = [
 describe(CommentAssistFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);
 
-  const runFilter = (enableCommentAssistFilter: boolean) => {
-    const commentAssistFilter = new CommentAssistFilter({
-      ...defaultSettings,
-      enableCommentAssistFilter,
-    });
+  const runFilter = (
+    enableCommentAssistFilter: boolean,
+    isChannelVideo: boolean,
+  ) => {
+    const commentAssistFilter = new CommentAssistFilter(
+      {
+        ...defaultSettings,
+        enableCommentAssistFilter,
+      },
+      isChannelVideo,
+    );
 
     commentAssistFilter.apply(assertor.getThreads());
 
@@ -47,13 +53,18 @@ describe(CommentAssistFilter.name, () => {
 
   // -------------------------------------------------------------------------------------------
 
-  describe(createSettingsName("enableCommentAssistFilter"), () => {
-    it("falseの場合、コメントアシストによって投稿されたコメントをフィルタリングしない", () => {
-      assertor.assert([], runFilter(false));
-    });
-
-    it("trueの場合、コメントアシストによって投稿されたコメントをフィルタリングする", () => {
-      assertor.assert(["3", "4"], runFilter(true));
-    });
-  });
+  it.each([
+    [false, false, []],
+    [false, true, []],
+    [true, false, ["3", "4"]],
+    [true, true, []],
+  ])(
+    `${createSettingsName("enableCommentAssistFilter")}=%s, isChannelVideo=%s の場合、[%s]がフィルタリングされる`,
+    (enableCommentAssistFilter, isChannelVideo, filteredIds) => {
+      assertor.assert(
+        filteredIds,
+        runFilter(enableCommentAssistFilter, isChannelVideo),
+      );
+    },
+  );
 });
