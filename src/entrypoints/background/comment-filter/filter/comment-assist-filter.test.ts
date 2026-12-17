@@ -28,6 +28,11 @@ const baseThreads = [
       commands: [],
       postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
     },
+    {
+      id: "5",
+      commands: ["184"],
+      postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
+    },
   ]),
 ] satisfies Thread[];
 
