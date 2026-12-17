@@ -15,4 +15,7 @@ export default defineConfig({
       use: devices["Desktop Firefox"],
     },
   ],
+  use: {
+    locale: "ja-JP", // コメントが英語になるのを防ぐ
+  },
 });
