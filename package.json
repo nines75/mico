@@ -30,7 +30,7 @@
     "format:ci": "prettier . --check",
     "test": "vitest",
     "test:ci": "vitest run",
-    "test:scheduled": "playwright test",
+    "test:scheduled": "pnpm playwright:install && playwright test",
     "check": "concurrently 'pnpm build' 'pnpm compile' 'pnpm lint' 'pnpm format:ci' 'pnpm test:ci'",
     "playwright:install": "playwright install firefox"
   },
