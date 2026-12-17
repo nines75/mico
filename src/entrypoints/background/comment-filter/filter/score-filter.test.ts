@@ -1,11 +1,11 @@
-import type { Thread } from "@/types/api/comment-api.types";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
 import { describe, it } from "vitest";
 import { ScoreFilter } from "./score-filter";
 import { defaultSettings } from "@/utils/config";
 
-const baseThreads = [
-  mockThread("main", [
+const baseThreads = mockThread([
+  "main",
+  [
     {
       id: "1",
       score: 0,
@@ -18,8 +18,8 @@ const baseThreads = [
       id: "3",
       score: -2400,
     },
-  ]),
-] satisfies Thread[];
+  ],
+]);
 
 describe(ScoreFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);

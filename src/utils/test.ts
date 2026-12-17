@@ -18,10 +18,9 @@ import type {
 export const expectString = expect.any(String) as string;
 
 export function mockThread(
-  fork: Thread["fork"],
-  comments: Partial<NvComment>[],
-): Thread {
-  return {
+  ...threads: [Thread["fork"], Partial<NvComment>[]][]
+): Thread[] {
+  return threads.map(([fork, comments]) => ({
     fork,
     commentCount: comments.length,
     comments: comments.map((comment) => ({
@@ -39,7 +38,7 @@ export function mockThread(
       userId: "user-id",
       ...comment,
     })),
-  };
+  }));
 }
 
 export function mockData(

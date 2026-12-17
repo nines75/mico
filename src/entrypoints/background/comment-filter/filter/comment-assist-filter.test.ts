@@ -1,40 +1,45 @@
-import type { Thread } from "@/types/api/comment-api.types";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
 import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssistFilter } from "./comment-assist-filter";
 
-const baseThreads = [
-  mockThread("owner", [
-    {
-      id: "1",
-      commands: [],
-      postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
-    },
-  ]),
-  mockThread("main", [
-    {
-      id: "2",
-      commands: [],
-      postedAt: "2025-02-25T23:59:59+09:00", // リリース直前
-    },
-    {
-      id: "3",
-      commands: [],
-      postedAt: "2025-02-26T00:00:00+09:00", // リリース
-    },
-    {
-      id: "4",
-      commands: [],
-      postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
-    },
-    {
-      id: "5",
-      commands: ["184"],
-      postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
-    },
-  ]),
-] satisfies Thread[];
+const baseThreads = mockThread(
+  [
+    "owner",
+    [
+      {
+        id: "1",
+        commands: [],
+        postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
+      },
+    ],
+  ],
+  [
+    "main",
+    [
+      {
+        id: "2",
+        commands: [],
+        postedAt: "2025-02-25T23:59:59+09:00", // リリース直前
+      },
+      {
+        id: "3",
+        commands: [],
+        postedAt: "2025-02-26T00:00:00+09:00", // リリース
+      },
+      {
+        id: "4",
+        commands: [],
+        postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
+      },
+      {
+        id: "5",
+        commands: ["184"],
+        postedAt: "2025-02-27T00:00:00+09:00", // リリースから1日後
+      },
+    ],
+  ],
+);
 
 describe(CommentAssistFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);

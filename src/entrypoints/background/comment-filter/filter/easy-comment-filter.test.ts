@@ -1,24 +1,29 @@
-import type { Thread } from "@/types/api/comment-api.types";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
 import { describe, it } from "vitest";
 import { EasyCommentFilter } from "./easy-comment-filter";
 
-const baseThreads = [
-  mockThread("main", [
-    {
-      id: "1",
-    },
-  ]),
-  mockThread("easy", [
-    {
-      id: "2",
-    },
-    {
-      id: "3",
-    },
-  ]),
-] satisfies Thread[];
+const baseThreads = mockThread(
+  [
+    "main",
+    [
+      {
+        id: "1",
+      },
+    ],
+  ],
+  [
+    "easy",
+    [
+      {
+        id: "2",
+      },
+      {
+        id: "3",
+      },
+    ],
+  ],
+);
 
 describe(EasyCommentFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);

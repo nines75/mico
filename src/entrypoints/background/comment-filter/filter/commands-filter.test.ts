@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { CommandsFilter } from "./commands-filter";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssertor, mockThread } from "@/utils/test";
-import type { Thread } from "@/types/api/comment-api.types";
 import type { Settings } from "@/types/storage/settings.types";
 
-const baseThreads = [
-  mockThread("main", [
+const baseThreads = mockThread([
+  "main",
+  [
     {
       id: "1",
       commands: ["184", "big"],
@@ -17,8 +17,8 @@ const baseThreads = [
       commands: ["184", "red"],
       userId: "user-id-2",
     },
-  ]),
-] satisfies Thread[];
+  ],
+]);
 
 describe(CommandsFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);

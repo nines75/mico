@@ -1,11 +1,11 @@
-import type { Thread } from "@/types/api/comment-api.types";
 import { CommentAssertor, createSettingsName, mockThread } from "@/utils/test";
 import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { VposFilter } from "./vpos-filter";
 
-const baseThreads = [
-  mockThread("main", [
+const baseThreads = mockThread([
+  "main",
+  [
     {
       id: "1",
       vposMs: 9000, // 9秒
@@ -22,8 +22,8 @@ const baseThreads = [
       id: "4",
       vposMs: 11_000, // 11秒
     },
-  ]),
-] satisfies Thread[];
+  ],
+]);
 
 describe(VposFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);

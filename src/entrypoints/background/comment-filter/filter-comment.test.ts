@@ -1,4 +1,3 @@
-import type { Thread } from "@/types/api/comment-api.types";
 import type { Settings } from "@/types/storage/settings.types";
 import {
   CommentAssertor,
@@ -11,8 +10,9 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { filterComment } from "./filter-comment";
 import { defaultSettings } from "@/utils/config";
 
-const baseThreads = [
-  mockThread("main", [
+const baseThreads = mockThread([
+  "main",
+  [
     {
       id: "1",
       commands: ["184", "big"],
@@ -20,8 +20,8 @@ const baseThreads = [
       body: "foo",
       nicoruCount: 30,
     },
-  ]),
-] satisfies Thread[];
+  ],
+]);
 
 describe(filterComment.name, () => {
   const assertor = new CommentAssertor(baseThreads);

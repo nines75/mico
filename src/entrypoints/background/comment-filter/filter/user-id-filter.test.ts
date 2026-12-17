@@ -1,17 +1,17 @@
 import { describe, it } from "vitest";
 import { defaultSettings } from "@/utils/config";
 import { CommentAssertor, mockThread } from "@/utils/test";
-import type { Thread } from "@/types/api/comment-api.types";
 import { UserIdFilter } from "./user-id-filter";
 
-const baseThreads = [
-  mockThread("main", [
+const baseThreads = mockThread([
+  "main",
+  [
     {
       id: "1",
       userId: "user-id",
     },
-  ]),
-] satisfies Thread[];
+  ],
+]);
 
 describe(UserIdFilter.name, () => {
   const assertor = new CommentAssertor(baseThreads);
