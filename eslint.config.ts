@@ -96,6 +96,7 @@ export default defineConfig(
       "unicorn/isolated-functions": "off",
       "unicorn/consistent-boolean-name": "off",
       "unicorn/prefer-ternary": "off",
+      "unicorn/prefer-string-coercion": "off",
 
       // -------------------------------------------------------------------------------------------
       // 有効化
