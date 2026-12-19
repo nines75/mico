@@ -2,41 +2,48 @@ import { proxy } from "@/utils/proxy";
 import { loadSettings } from "@/utils/storage";
 import { catchAsync } from "@/utils/util";
 import { getLogId, reload } from "./dom";
+import type { Settings } from "@/types/storage/settings.types";
 
 export async function mountToCommentMenu() {
-  appendButton();
-  await appendInformation();
+  const settings = await loadSettings();
+
+  appendButton(settings);
+  await appendInformation(settings);
 }
 
 // -------------------------------------------------------------------------------------------
 // button
 // -------------------------------------------------------------------------------------------
 
-function appendButton() {
+function appendButton(settings: Settings) {
   const data = [
     {
       text: "ユーザーをNG登録",
-      onClick: onClickNgUser(),
+      onClick: onClickNgUser(settings),
     },
     {
       text: "この動画のみユーザーをNG登録",
-      onClick: onClickNgUser(true),
+      onClick: onClickNgUser(settings, true),
     },
-    {
-      text: "ユーザーが投稿したコメントを表示",
-      onClick: async () => {
-        const comment = await proxy.getMenuComment();
-        const userId = comment?.userId;
-        if (userId === undefined) {
-          await proxy.notify("ユーザー情報の取得に失敗しました");
+    ...(settings.enableCommentFilter
+      ? [
+          {
+            text: "ユーザーが投稿したコメントを表示",
+            onClick: async () => {
+              const comment = await proxy.getMenuComment();
+              const userId = comment?.userId;
+              if (userId === undefined) {
+                await proxy.notify("ユーザー情報の取得に失敗しました");
 
-          return;
-        }
+                return;
+              }
 
-        const logId = getLogId();
-        await proxy.openLog(logId, `&userId=${userId}`);
-      },
-    },
+              const logId = getLogId();
+              await proxy.openLog(logId, `&userId=${userId}`);
+            },
+          },
+        ]
+      : []),
   ];
 
   const parent = document.querySelector(".z_dropdown > div > div:last-of-type");
@@ -74,10 +81,8 @@ function appendButton() {
   }
 }
 
-function onClickNgUser(videoOnly = false) {
+function onClickNgUser(settings: Settings, videoOnly = false) {
   return async () => {
-    const settings = await loadSettings();
-
     const logId = getLogId();
     const comment = await proxy.getMenuComment();
     if (logId === undefined || comment?.$videoId === undefined) {
@@ -117,11 +122,10 @@ function onClickNgUser(videoOnly = false) {
 // information
 // -------------------------------------------------------------------------------------------
 
-async function appendInformation() {
+async function appendInformation(settings: Settings) {
   const comment = await proxy.getMenuComment();
   if (comment === undefined) return;
 
-  const settings = await loadSettings();
   const texts = [
     ...(settings.showUserIdInCommentMenu
       ? [`ユーザーID：${comment.userId}`]
