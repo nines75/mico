@@ -172,8 +172,9 @@ export async function importLocalFilter(type: "load" | "button") {
     // この設定に関わらず通知を送信すると邪魔になるため送信しない
 
     // ボタン経由なら設定に関わらず常に通知する
-    if (type === "button")
+    if (type === "button") {
       await notify("以下の権限が必要です\n\nnativeMessaging");
+    }
 
     return;
   }

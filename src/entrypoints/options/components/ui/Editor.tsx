@@ -279,8 +279,9 @@ const hints = ViewPlugin.fromClass(
     }
 
     update(update: ViewUpdate) {
-      if (update.docChanged || update.viewportChanged)
+      if (update.docChanged || update.viewportChanged) {
         this.decorations = createHints(update.view);
+      }
     }
   },
   { decorations: (v) => v.decorations },
@@ -338,8 +339,9 @@ export default function Editor({ value, onChange }: EditorProps) {
           (transaction) =>
             transaction.annotation(Transaction.userEvent) !== undefined,
         )
-      )
+      ) {
         onChange(update.state.doc.toString());
+      }
     });
 
     return EditorState.create({

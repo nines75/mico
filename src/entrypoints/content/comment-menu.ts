@@ -109,10 +109,11 @@ function onClickNgUser(settings: Settings, videoOnly = false) {
       },
     ]);
 
-    if (settings.notifyOnManualNg && !settings.autoReload)
+    if (settings.notifyOnManualNg && !settings.autoReload) {
       await proxy.notify(
         `以下のユーザーIDをNG登録しました\n\n${comment.userId}`,
       );
+    }
 
     if (settings.autoReload) await reload();
   };
