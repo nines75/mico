@@ -1,7 +1,7 @@
 {
   "name": "mico",
   "description": "ニコニコ動画用のコンテンツブロッカー",
-  "version": "8.4.3",
+  "version": "8.4.4",
   "type": "module",
   "engines": {
     "pnpm": ">=11"
