@@ -137,7 +137,7 @@ export default defineConfig(
             },
             {
               target: [
-                "./src/utils/!(proxy-service.ts)",
+                "./src/utils/!(proxy-service.ts|*.test.ts)",
                 "./src/entrypoints/!(background)/**/*",
               ],
               from: "./src/utils/db.ts",

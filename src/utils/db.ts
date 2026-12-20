@@ -86,6 +86,10 @@ export async function clearDb() {
   await Promise.all([db.log.clear(), db.tab.clear()]);
 }
 
+export async function deleteDb() {
+  await db.delete({ disableAutoOpen: false });
+}
+
 export async function mergeVideo(
   video: NonNullable<Log["video"]>,
   logId: string,

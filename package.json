@@ -28,8 +28,8 @@
     "lint": "eslint --max-warnings=0",
     "format": "prettier . --write --list-different",
     "format:ci": "prettier . --check",
-    "test": "vitest",
-    "test:ci": "vitest run",
+    "test": "pnpm playwright:install && vitest",
+    "test:ci": "pnpm playwright:install && vitest run",
     "test:scheduled": "pnpm playwright:install && playwright test",
     "check": "concurrently 'pnpm build' 'pnpm compile' 'pnpm lint' 'pnpm format:ci' 'pnpm test:ci'",
     "playwright:install": "playwright install firefox"
@@ -68,6 +68,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "@vitest/browser-playwright": "^5.1.2",
     "@wxt-dev/auto-icons": "^2.0.0",
     "@wxt-dev/module-react": "^1.2.2",
     "concurrently": "^10.1.0",
