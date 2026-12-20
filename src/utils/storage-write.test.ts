@@ -23,6 +23,17 @@ describe(setSettings.name, () => {
     });
   });
 
+  it("既に設定が保存されている状態で設定を渡した場合、マージして保存される", async () => {
+    await setSettings({ enableCommentFilter: true });
+    await setSettings({ enableVideoFilter: true });
+
+    expect(await getSettings()).toEqual({
+      enableCommentFilter: true,
+      enableVideoFilter: true,
+      storeId: "",
+    });
+  });
+
   it("設定を返す関数を渡した場合、その関数の戻り値が保存される", async () => {
     // eslint-disable-next-line @typescript-eslint/require-await
     await setSettings(async () => ({ enableCommentFilter: true }));
