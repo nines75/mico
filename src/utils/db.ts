@@ -45,7 +45,7 @@ export async function getTab(tabId: number) {
 }
 
 export async function setLog(
-  value: Partial<Log> | (() => Promise<Partial<Log>>),
+  value: Log | (() => Promise<Log>),
   id: string,
   tabId: number,
 ) {
