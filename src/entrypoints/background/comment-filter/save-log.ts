@@ -1,6 +1,6 @@
 import type { FilteringResult } from "./filter-comment";
 import { sum } from "@/utils/util";
-import { mergeCount, setLog } from "@/utils/db";
+import { setLog } from "@/utils/db";
 import type { ConditionalKeys } from "type-fest";
 import type { RuleFilter } from "./rule-filter";
 import { getRuleFilters } from "./rule-filter";
@@ -16,14 +16,10 @@ export async function saveLog(
   const count = createCountLog(result);
 
   await Promise.all([
-    setLog(
-      async () => ({
-        comment,
-        count: await mergeCount(count, logId),
-      }),
-      logId,
-      tabId,
-    ),
+    // コメントAPIはコメント投稿時に再度呼び出されるためログも複数回保存される可能性があるが、
+    // 現在は保存するプロパティが動画フィルターと重複していないため、
+    // 既存の値を上書きするだけでよく動画フィルターのようなマージ(合算)は不要
+    setLog({ comment, count }, logId, tabId),
     setBadgeState(count.blockedComment, tabId, "comment"),
   ]);
 }
