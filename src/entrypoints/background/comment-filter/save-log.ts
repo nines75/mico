@@ -5,45 +5,22 @@ import type { ConditionalKeys } from "type-fest";
 import type { RuleFilter } from "./rule-filter";
 import { getRuleFilters } from "./rule-filter";
 import { setBadgeState } from "@/utils/browser";
-import type { Count, Log } from "@/types/storage/log.types";
+import type { Log } from "@/types/storage/log.types";
 
 export async function saveLog(
   result: FilteringResult,
   logId: string,
   tabId: number,
 ) {
-  const comment = createCommentLog(result);
-  const count = createCountLog(result);
+  const log = createLog(result);
 
   await Promise.all([
-    // コメントAPIはコメント投稿時に再度呼び出されるためログも複数回保存される可能性があるが、
-    // 現在は保存するプロパティが動画フィルターと重複していないため、
-    // 既存の値を上書きするだけでよく動画フィルターのようなマージ(合算)は不要
-    setLog({ comment, count }, logId, tabId),
-    setBadgeState(count.blockedComment, tabId, "comment"),
+    setLog({ comment: log }, logId, tabId),
+    setBadgeState(log.count.blocked, tabId, "comment"),
   ]);
 }
 
-export function createCommentLog(
-  result: FilteringResult,
-): NonNullable<Log["comment"]> {
-  const strictRuleIds: string[] = [];
-  for (const { ruleId } of result.strictData) {
-    if (ruleId !== undefined) strictRuleIds.push(ruleId);
-  }
-
-  const filteredComments = Object.values(result.filters).flatMap((filter) =>
-    filter.getFilteredComments(),
-  );
-
-  return {
-    strictRuleIds,
-    filteredComments,
-    allComments: result.allComments,
-  };
-}
-
-export function createCountLog(result: FilteringResult) {
+function createLog(result: FilteringResult): NonNullable<Log["comment"]> {
   const filters = result.filters;
   const ruleFilters = getRuleFilters(filters);
 
@@ -51,15 +28,29 @@ export function createCountLog(result: FilteringResult) {
     return sum(Object.values(ruleFilters).map((filter) => filter[key]()));
   };
 
+  const strictRuleIds: string[] = [];
+  for (const { ruleId } of result.strictData) {
+    if (ruleId !== undefined) strictRuleIds.push(ruleId);
+  }
+
+  const filteredComments = Object.values(filters).flatMap((filter) =>
+    filter.getFilteredComments(),
+  );
+
   return {
-    blockedComment: sum(
-      Object.values(filters).map(
-        (filter) => filter.getFilteredComments().length,
+    strictRuleIds,
+    filteredComments,
+    allComments: result.allComments,
+    count: {
+      blocked: sum(
+        Object.values(filters).map(
+          (filter) => filter.getFilteredComments().length,
+        ),
       ),
-    ),
-    loadedComment: result.allComments.length,
-    enabled: calc("getEnabledCount"),
-    disabled: calc("getDisabledCount"),
-    removed: filters.commandsFilter.getRemovedCount(),
-  } satisfies Count;
+      loaded: result.allComments.length,
+      enabled: calc("getEnabledCount"),
+      disabled: calc("getDisabledCount"),
+      removed: filters.commandsFilter.getRemovedCount(),
+    },
+  };
 }

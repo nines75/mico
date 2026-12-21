@@ -1,8 +1,8 @@
 import type { FilteringResult } from "./filter-video";
 import { sum } from "@/utils/util";
-import { mergeCount, mergeVideo, setLog } from "@/utils/db";
+import { mergeVideo, setLog } from "@/utils/db";
 import { setBadgeState } from "@/utils/browser";
-import type { Count, Log } from "@/types/storage/log.types";
+import type { Log } from "@/types/storage/log.types";
 
 export async function saveLog(
   result: FilteringResult,
@@ -10,40 +10,37 @@ export async function saveLog(
   tabId: number,
   shouldSetBadge = true,
 ) {
-  const video = createVideoLog(result);
-  const count = createCountLog(result);
+  const video = createLog(result);
 
   await Promise.all([
     setLog(
-      async () => ({
-        // レコメンドは複数回ログを保存するためマージが必要
-        video: await mergeVideo(video, logId),
-        count: await mergeCount(count, logId),
-      }),
+      // レコメンドは複数回ログを保存するためマージが必要
+      async () => ({ video: await mergeVideo(video, logId) }),
       logId,
       tabId,
     ),
     ...(shouldSetBadge
-      ? [setBadgeState(count.blockedVideo, tabId, "video")]
+      ? [setBadgeState(video.count.blocked, tabId, "video")]
       : []),
   ]);
 }
 
-function createVideoLog(result: FilteringResult): NonNullable<Log["video"]> {
-  const filteredVideos = Object.values(result.filters).flatMap((filter) =>
+function createLog(result: FilteringResult): NonNullable<Log["video"]> {
+  const filters = result.filters;
+  const filteredVideos = Object.values(filters).flatMap((filter) =>
     filter.getFilteredVideos(),
   );
 
-  return { filteredVideos, allVideos: result.allVideos };
-}
-
-function createCountLog(result: FilteringResult) {
   return {
-    blockedVideo: sum(
-      Object.values(result.filters).map(
-        (filter) => filter.getFilteredVideos().length,
+    filteredVideos,
+    allVideos: result.allVideos,
+    count: {
+      blocked: sum(
+        Object.values(filters).map(
+          (filter) => filter.getFilteredVideos().length,
+        ),
       ),
-    ),
-    loadedVideo: result.allVideos.length,
-  } satisfies Count;
+      loaded: result.allVideos.length,
+    },
+  };
 }

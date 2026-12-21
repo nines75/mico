@@ -1,7 +1,10 @@
+import { useShallow } from "zustand/shallow";
 import { usePopupStore } from "../store";
 
 export default function Count() {
-  const count = usePopupStore((state) => state.log?.count);
+  const [comment, video] = usePopupStore(
+    useShallow((state) => [state.log?.comment, state.log?.video]),
+  );
 
   return (
     <>
@@ -10,13 +13,13 @@ export default function Count() {
           {
             name: "ブロックしたコメント",
             value: createPercentage(
-              count?.blockedComment,
-              count?.loadedComment,
+              comment?.count.blocked,
+              comment?.count.loaded,
             ),
           },
           {
             name: "ブロックした動画",
-            value: createPercentage(count?.blockedVideo, count?.loadedVideo),
+            value: createPercentage(video?.count.blocked, video?.count.loaded),
           },
         ].map(({ name, value }) => (
           <div className="info" key={name}>
@@ -27,9 +30,9 @@ export default function Count() {
       </div>
       {(() => {
         const config = [
-          { name: "有効化したルール", value: count?.enabled },
-          { name: "無効化したルール", value: count?.disabled },
-          { name: "除去した値", value: count?.removed },
+          { name: "有効化したルール", value: comment?.count.enabled },
+          { name: "無効化したルール", value: comment?.count.disabled },
+          { name: "除去した値", value: comment?.count.removed },
         ].filter(({ value }) => value !== undefined && value > 0);
 
         // 不必要にcontainerをレンダリングしないようにする

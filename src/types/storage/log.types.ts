@@ -11,17 +11,30 @@ export type PartialComment = Pick<
   "body" | "userId" | "score" | "nicoruCount"
 >;
 
+// 動画フィルターはレコメンドのためにカウント情報をマージ(合算)する必要があるが、
+// コメントフィルターはコメントAPIがコメント投稿時に再度呼び出されるためマージではなく上書きが必要など、
+// フィルターによって状況が異なるためカウント情報は分けて管理する
 export interface Log {
   comment?: {
     strictRuleIds: string[];
     filteredComments: FilteredComment[];
     allComments: PartialComment[];
+    count: {
+      blocked: number;
+      loaded: number;
+      enabled: number;
+      disabled: number;
+      removed: number;
+    };
   };
   video?: {
     filteredVideos: FilteredVideo[];
     allVideos: Video[];
+    count: {
+      blocked: number;
+      loaded: number;
+    };
   };
-  count?: Count;
   tab?: Tab;
 }
 
@@ -51,14 +64,4 @@ export interface FilteredVideo {
     | "view-count"
     | "owner-name"
     | "title";
-}
-
-export interface Count {
-  blockedComment?: number;
-  loadedComment?: number;
-  blockedVideo?: number;
-  loadedVideo?: number;
-  enabled?: number;
-  disabled?: number;
-  removed?: number;
 }

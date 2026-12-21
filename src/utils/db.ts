@@ -5,11 +5,10 @@
 // https://github.com/nines75/mico/issues/40
 // -------------------------------------------------------------------------------------------
 
-import type { Count, Log } from "@/types/storage/log.types";
+import type { Log } from "@/types/storage/log.types";
 import Dexie, { type EntityTable } from "dexie";
 import type { Tab } from "@/types/storage/tab.types";
 import { merge } from "./util";
-import { objectEntries } from "ts-extras";
 
 interface LogDb {
   id: string;
@@ -102,16 +101,9 @@ export async function mergeVideo(
       ...video.filteredVideos,
     ],
     allVideos: [...(log?.video?.allVideos ?? []), ...video.allVideos],
+    count: {
+      blocked: video.count.blocked + (log?.video?.count.blocked ?? 0),
+      loaded: video.count.loaded + (log?.video?.count.loaded ?? 0),
+    },
   };
-}
-
-export async function mergeCount(count: Count, logId: string): Promise<Count> {
-  const log = await getLog(logId);
-
-  return Object.fromEntries(
-    objectEntries(count).map(([key, value]) => [
-      key,
-      value + (log?.count?.[key] ?? 0),
-    ]),
-  );
 }

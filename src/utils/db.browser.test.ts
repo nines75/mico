@@ -8,9 +8,18 @@ import {
   cleanUpDb,
   clearDb,
   mergeVideo,
-  mergeCount,
 } from "./db";
 import type { Video } from "@/types/api/video.types";
+import type { Log } from "@/types/storage/log.types";
+import type { Tab } from "@/types/storage/tab.types";
+
+const testLog: Log = {
+  video: {
+    filteredVideos: [],
+    allVideos: [],
+    count: { blocked: 0, loaded: 0 },
+  },
+};
 
 beforeEach(async () => {
   await deleteDb();
@@ -22,9 +31,9 @@ describe(getLog.name, () => {
   });
 
   it("ログが保存されている場合、そのまま返す", async () => {
-    await setLog({ count: { blockedComment: 0 } }, "1", 1);
+    await setLog(testLog, "1", 1);
 
-    expect(await getLog("1")).toEqual({ count: { blockedComment: 0 } });
+    expect(await getLog("1")).toEqual(testLog);
   });
 });
 
@@ -42,25 +51,23 @@ describe(getTab.name, () => {
 
 describe(setLog.name, () => {
   it("ログを渡した場合、保存される", async () => {
-    await setLog({ count: { blockedComment: 0 } }, "1", 1);
+    await setLog(testLog, "1", 1);
 
-    expect(await getLog("1")).toEqual({ count: { blockedComment: 0 } });
+    expect(await getLog("1")).toEqual(testLog);
   });
 
   it("既にログが保存されている状態でログを渡した場合、マージして保存される", async () => {
-    await setLog({ count: { blockedComment: 0 } }, "1", 1);
-    await setLog({ count: { blockedVideo: 0 } }, "1", 1);
+    await setLog(testLog, "1", 1);
+    await setLog({ tab: { duration: 0 } as Tab }, "1", 1);
 
-    expect(await getLog("1")).toEqual({
-      count: { blockedComment: 0, blockedVideo: 0 },
-    });
+    expect(await getLog("1")).toEqual({ ...testLog, tab: { duration: 0 } });
   });
 
   it("ログを返す関数を渡した場合、その関数の戻り値が保存される", async () => {
     // eslint-disable-next-line @typescript-eslint/require-await
-    await setLog(async () => ({ count: { blockedComment: 0 } }), "1", 1);
+    await setLog(async () => testLog, "1", 1);
 
-    expect(await getLog("1")).toEqual({ count: { blockedComment: 0 } });
+    expect(await getLog("1")).toEqual(testLog);
   });
 });
 
@@ -92,7 +99,7 @@ describe(cleanUpDb.name, () => {
   });
 
   it("現在開かれていないタブのデータが保存されている場合、削除される", async () => {
-    await setLog({ count: { blockedComment: 0 } }, "1", 1);
+    await setLog(testLog, "1", 1);
     await setTab({ duration: 0 }, 1);
 
     await cleanUpDb();
@@ -102,20 +109,20 @@ describe(cleanUpDb.name, () => {
   });
 
   it("現在開かれているタブのデータが保存されている場合、削除されない", async () => {
-    await setLog({ count: { blockedComment: 0 } }, "1", 2);
+    await setLog(testLog, "1", 2);
     await setTab({ duration: 0 }, 2);
 
     await cleanUpDb();
 
-    expect(await getLog("1")).toEqual({ count: { blockedComment: 0 } });
+    expect(await getLog("1")).toEqual(testLog);
     expect(await getTab(2)).toEqual({ duration: 0 });
   });
 });
 
 describe(clearDb.name, () => {
   it("全てのデータが削除される", async () => {
-    await setLog({ count: { blockedComment: 0 } }, "1", 1);
-    await setLog({ count: { blockedComment: 0 } }, "2", 2);
+    await setLog(testLog, "1", 1);
+    await setLog(testLog, "2", 2);
     await setTab({ duration: 0 }, 1);
     await setTab({ duration: 0 }, 2);
 
@@ -135,6 +142,7 @@ describe(mergeVideo.name, () => {
         video: {
           filteredVideos: [{ target: "id", video: { id: "sm1" } as Video }],
           allVideos: [{ id: "sm1" } as Video],
+          count: { blocked: 1, loaded: 2 },
         },
       },
       "1",
@@ -145,6 +153,7 @@ describe(mergeVideo.name, () => {
       {
         filteredVideos: [{ target: "id", video: { id: "sm2" } as Video }],
         allVideos: [{ id: "sm2" } as Video],
+        count: { blocked: 3, loaded: 4 },
       },
       "1",
     );
@@ -155,16 +164,7 @@ describe(mergeVideo.name, () => {
         { target: "id", video: { id: "sm2" } },
       ],
       allVideos: [{ id: "sm1" }, { id: "sm2" }],
+      count: { blocked: 4, loaded: 6 },
     });
-  });
-});
-
-describe(mergeCount.name, () => {
-  it("カウント情報がマージされる", async () => {
-    await setLog({ count: { blockedComment: 1, blockedVideo: 2 } }, "1", 1);
-
-    const count = await mergeCount({ blockedComment: 3, blockedVideo: 4 }, "1");
-
-    expect(count).toEqual({ blockedComment: 4, blockedVideo: 6 });
   });
 });

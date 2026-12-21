@@ -31,7 +31,7 @@ export default defineContentScript({
           if (tabId === undefined || logId === undefined) return;
 
           const log = await proxy.getLog(logId);
-          const count = log?.count?.blockedVideo;
+          const count = log?.video?.count.blocked;
           if (count === undefined) return;
 
           await proxy.setBadgeState(count, tabId, "video");
