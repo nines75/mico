@@ -20,6 +20,9 @@ const testLog: Log = {
     count: { blocked: 0, loaded: 0 },
   },
 };
+const testTab: Partial<Tab> = {
+  duration: 0,
+};
 
 beforeEach(async () => {
   await deleteDb();
@@ -43,9 +46,9 @@ describe(getTab.name, () => {
   });
 
   it("タブ情報が保存されている場合、そのまま返す", async () => {
-    await setTab({ duration: 0 }, 1);
+    await setTab(testTab, 1);
 
-    expect(await getTab(1)).toEqual({ duration: 0 });
+    expect(await getTab(1)).toEqual(testTab);
   });
 });
 
@@ -58,9 +61,9 @@ describe(setLog.name, () => {
 
   it("既にログが保存されている状態でログを渡した場合、マージして保存される", async () => {
     await setLog(testLog, "1", 1);
-    await setLog({ tab: { duration: 0 } as Tab }, "1", 1);
+    await setLog({ tab: testTab as Tab }, "1", 1);
 
-    expect(await getLog("1")).toEqual({ ...testLog, tab: { duration: 0 } });
+    expect(await getLog("1")).toEqual({ ...testLog, tab: testTab });
   });
 
   it("ログを返す関数を渡した場合、その関数の戻り値が保存される", async () => {
@@ -73,16 +76,16 @@ describe(setLog.name, () => {
 
 describe(setTab.name, () => {
   it("タブ情報を渡した場合、保存される", async () => {
-    await setTab({ duration: 0 }, 1);
+    await setTab(testTab, 1);
 
-    expect(await getTab(1)).toEqual({ duration: 0 });
+    expect(await getTab(1)).toEqual(testTab);
   });
 
   it("既にタブ情報が保存されている状態でタブ情報を渡した場合、マージして保存される", async () => {
-    await setTab({ duration: 0 }, 1);
+    await setTab(testTab, 1);
     await setTab({ playbackTime: 0 }, 1);
 
-    expect(await getTab(1)).toEqual({ duration: 0, playbackTime: 0 });
+    expect(await getTab(1)).toEqual({ ...testTab, playbackTime: 0 });
   });
 });
 
@@ -100,7 +103,7 @@ describe(cleanUpDb.name, () => {
 
   it("現在開かれていないタブのデータが保存されている場合、削除される", async () => {
     await setLog(testLog, "1", 1);
-    await setTab({ duration: 0 }, 1);
+    await setTab(testTab, 1);
 
     await cleanUpDb();
 
@@ -110,12 +113,12 @@ describe(cleanUpDb.name, () => {
 
   it("現在開かれているタブのデータが保存されている場合、削除されない", async () => {
     await setLog(testLog, "1", 2);
-    await setTab({ duration: 0 }, 2);
+    await setTab(testTab, 2);
 
     await cleanUpDb();
 
     expect(await getLog("1")).toEqual(testLog);
-    expect(await getTab(2)).toEqual({ duration: 0 });
+    expect(await getTab(2)).toEqual(testTab);
   });
 });
 
@@ -123,8 +126,8 @@ describe(clearDb.name, () => {
   it("全てのデータが削除される", async () => {
     await setLog(testLog, "1", 1);
     await setLog(testLog, "2", 2);
-    await setTab({ duration: 0 }, 1);
-    await setTab({ duration: 0 }, 2);
+    await setTab(testTab, 1);
+    await setTab(testTab, 2);
 
     await clearDb();
 
